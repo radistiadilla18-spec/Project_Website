@@ -1,7 +1,7 @@
 import streamlit as st
 
 st.set_page_config(
-    page_title="AutoPass Ticket",
+    page_title="AutoPass Ticketing",
     page_icon="🎟️",
     layout="wide",
 )
@@ -9,7 +9,7 @@ st.set_page_config(
 import streamlit as st
 
 st.set_page_config(
-    page_title="AutoPass Ticket",
+    page_title="AutoPass Ticketing",
     page_icon="🎟️",
     layout="wide",
 )
