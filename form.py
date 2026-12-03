@@ -19,8 +19,6 @@ MAX_TIKET_PER_TRANSAKSI = 4
 def format_rp(angka: int) -> str:
     return f"Rp {int(angka):,}".replace(",", ".")
 
-
-# Inisialisasi state
 if "tiket_info" not in st.session_state:
     st.session_state.tiket_info = {
         k: v.copy() for k, v in HARGA_TIKET_DEFAULT.items()
@@ -34,7 +32,7 @@ st.title("🎵 Aplikasi Pemesanan & Riwayat Tiket Konser")
 
 st.subheader("Formulir Pemesanan Tiket Konser")
 st.caption(
-    "Silahkan lengkapi data diri dan pilih kategori tiket sebelum melakukan pemesanan."
+    "Silakan lengkapi data diri dan pilih kategori tiket sebelum melakukan pemesanan."
 )
 
 with st.expander("Lihat Ringkasan Harga & Ketersediaan Kuota", expanded=True):
@@ -127,7 +125,7 @@ if submitted:
     kuota_tersedia = st.session_state.tiket_info[kategori]["kuota"]
     if jumlah_tiket > kuota_tersedia:
         errors.append(
-            f"Kuota untuk kategori **{kategori}** hanya tersisa {kuota_tersedia} tiket."
+            f"Kuota untuk kategori **{kategori}** tersisa {kuota_tersedia} tiket."
         )
 
     if not setuju_syarat:
@@ -141,14 +139,14 @@ if submitted:
         subtotal = harga_satuan * int(jumlah_tiket)
         biaya_admin = BIAYA_ADMIN_PER_TIKET * int(jumlah_tiket)
 
-        # Contoh logika diskon promo
-        diskon = int(subtotal * 0.2) if kode_promo == "HEMAT20" else 0
+        # kode diskon promo
+        diskon = int(subtotal * 0.2) if kode_promo == "AutoPassJosjis" else 0
         total_bayar = max(0, subtotal + biaya_admin - diskon)
 
         kode_booking = f"TIX-{uuid.uuid4().hex[:8].upper()}"
         waktu_transaksi = datetime.now().strftime("%d-%m-%Y %H:%M:%S")
 
-        # Kurangi kuota tiket
+        # Mengurangi kuota tiket
         st.session_state.tiket_info[kategori]["kuota"] -= int(jumlah_tiket)
 
         # Simpan ke riwayat pemesanan
@@ -190,7 +188,7 @@ st.subheader("Daftar Riwayat Pemesanan")
 
 if len(st.session_state.pemesanan) == 0:
     st.info(
-        "Belum ada data pemesanan. Silahkan pilih menu **Pesan Tiket** di sidebar untuk membuat pesanan."
+        "Belum ada data pemesanan. Silakan pilih menu **Pesan Tiket** di sidebar untuk membuat pesanan."
     )
 else:
     df = pd.DataFrame(st.session_state.pemesanan)
